@@ -9,7 +9,7 @@ Start with **Tilt and Flow**. Turn the CoreS3 screen into a shallow tray of colo
 2. Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO IDE extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide). Let it finish and restart VS Code if prompted. GitHub Copilot Chat is optional. If using it, sign in with the account permitted by your school.
 3. Extract the ZIP. Use **File → Open Folder** to open the directory containing AGENTS.md and platformio.ini. Do not create a second project. Review the files before trusting the workspace. The first build needs internet access for packages.
 4. Connect one board. Click the PlatformIO alien icon. Under **Project Tasks → e00_board → General**, run **Build**, then **Upload**, then **Monitor**. If task labels vary, use the terminal commands below.
-5. Confirm that E00 appears. Tap twice. Compare the display with the serial log. Close Monitor with Ctrl+C before a new upload. Go to the [fluid lab](course/fluid.md).
+5. Confirm that E00 appears. Tap twice. Compare the display with the serial log. Close Monitor with Ctrl+C before a new upload.
 
 ## Alternative command-line path
 
