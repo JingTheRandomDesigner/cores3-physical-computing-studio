@@ -3,8 +3,6 @@
 
 Start with **Tilt and Flow**. Turn the CoreS3 screen into a shallow tray of coloured water. Tilt it to move water, lay it flat to watch it settle, and touch it to send a ripple across the surface. Everything runs on the board. No online service, external sensor or API key is needed for the firmware.
 
-**Start here** · [Step-by-step fluid lab](course/fluid.md) · [Start another project](course/reuse.md) · [Voice drawing plan](course/voice.md) · [Instructor checks](course/instructor.md)
-
 ## First upload
 
 1. Use an M5Stack **CoreS3** and a USB-C data cable. An ESP32-S3 chip on another board may have a different display, sensor or wiring. Upload replaces the running application. Save any previous project and check that you may replace the board firmware.
