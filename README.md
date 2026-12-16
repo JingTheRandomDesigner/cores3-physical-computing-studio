@@ -1,50 +1,60 @@
-# CoreS3 Studio
-### Physical computing with VS Code, PlatformIO and an AI collaborator
+# Tilt and Touch · M5Stack CoreS3
 
-Start with **Tilt and Flow**. Turn the CoreS3 screen into a shallow tray of coloured water. Tilt it to move water, lay it flat to watch it settle, and touch it to send a ripple across the surface. Everything runs on the board. No online service, external sensor or API key is needed for the firmware.
+Tilt the screen to move the water towards the lower edge. Lay it flat and tap the centre to send out a ripple. The gold dot shows which way the board senses a tilt. The water keeps moving briefly after the dot returns to centre.
+
+**Download** — On GitHub, choose **Code → Download ZIP**. You can also use **Use this template** to keep your own copy on GitHub.
 
 ## First upload
 
-1. Use an M5Stack **CoreS3** and a USB-C data cable. An ESP32-S3 chip on another board may have a different display, sensor or wiring. Upload replaces the running application. Save any previous project and check that you may replace the board firmware.
-2. Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO IDE extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide). Let it finish and restart VS Code if prompted. GitHub Copilot Chat is optional. If using it, sign in with the account permitted by your school.
-3. Extract the ZIP. Use **File → Open Folder** to open the directory containing AGENTS.md and platformio.ini. Do not create a second project. Review the files before trusting the workspace. The first build needs internet access for packages.
-4. Connect one board. Click the PlatformIO alien icon. Under **Project Tasks → e00_board → General**, run **Build**, then **Upload**, then **Monitor**. If task labels vary, use the terminal commands below.
-5. Confirm that E00 appears. Tap twice. Compare the display with the serial log. Close Monitor with Ctrl+C before a new upload.
+Use an **M5Stack CoreS3**, a **USB-C data cable** and a computer with internet access for the first build. The accelerometer and touchscreen are built in. Once uploaded, the simulation runs offline.
 
-## Alternative command-line path
+1. Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO IDE extension](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide). Wait for installation to finish. Reload VS Code if prompted.
+2. Extract the ZIP. In VS Code, choose **File → Open Folder** and select the folder where you can see **platformio.ini** alongside **src** and **include**. The board and libraries are already configured.
+3. Connect one CoreS3. Uploading replaces the current application on the device. Save any earlier work you need before proceeding.
+4. Click the **PlatformIO** icon in the left sidebar. Under **Project Tasks → e03_fluid → General**, select **Upload**. This builds and writes the program. Allow time for the first download of tools and libraries. No terminal commands are required.
+5. Look for **1 / 3   FACE UP** on the device. If you see a tap counter or an automatic wave, select **e03_fluid** and run **Upload** again.
 
-Open the command palette with Ctrl+Shift+P on Windows or Cmd+Shift+P on macOS. Choose **PlatformIO: New Terminal**. Run one line at a time from this directory.
+## Calibrate after each restart
 
-```sh
-pio device list
-pio run -e e00_board
-pio run -e e00_board -t upload
-pio device monitor -b 115200
-```
+Keep the screen text upright. Hold each position still for **one second**, then tap the screen once and lift your finger. If the device says **Check pose and retry**, adjust the angle and repeat that step.
 
-Replace e00_board with the desired name each time. Plain Build or Upload can select the default E00. Choose the named environment explicitly.
+![Three calibration positions. First lay the device flat. Next raise the left edge. Finally raise the top edge.](calibration.svg)
 
-| Environment | Program | What to look for |
-|---|---|---|
-| e00_board | [Display and touch](src/e00_board/main.cpp) | Time and counted taps |
-| e01_imu | [Accelerometer](src/e01_imu/main.cpp) | X, Y, Z in g and live status |
-| e02_wave | [Automatic motion](src/e02_wave/main.cpp) | A repeating six-second tilt cycle, no IMU required |
-| e03_fluid | [Interactive fluid](src/e03_fluid/main.cpp) | Three calibration prompts followed by live water |
-| project | [Your own program](src/project/main.cpp) | A minimal touch response to replace |
-| e10_preview | [Drawing preview](src/e10_preview/main.cpp) | Screen-only drawing from serial letters |
+| Screen prompt | Action |
+| --- | --- |
+| 1 / 3 FACE UP | Lay the CoreS3 screen-up on a level table. Hold and tap. |
+| 2 / 3 RIGHT EDGE LOW | Raise the **left** edge by about 30° so the right edge stays low. Hold and tap. |
+| 3 / 3 BOTTOM EDGE LOW | Start flat again. Raise the **top** edge by about 30° so the bottom edge stays low. Hold and tap. |
 
-One upload replaces the previous application on the device. All source folders remain on the computer. You can re-upload any experiment.
+Return the board to level. You should see blue water, a gold dot at the upper right and **E03 / RESET** at the upper left.
 
-## Ask your AI partner
+## Check the interaction
 
-Open Chat in Agent mode. Start a fresh chat for this folder. Try this prompt.
+| Try this | Expected response |
+| --- | --- |
+| Slowly lower the right edge, then the left. Repeat with the bottom and top. | The dot points towards the lower edge. Brighter water collects there. |
+| Lay the device flat. Wait for the dot to centre, then tap the middle of the water once. | A ripple spreads from the contact point. Taps in the outer 10 pixels do not create ripples. |
+| Tap **E03 / RESET** while level. | The surface flattens. Calibration stays in memory. |
 
-> Read AGENTS.md and PROJECT.md. I am a beginner using a CoreS3. Guide me through Tilt and Flow. Ask what physical response I expect before each test. Let me choose one visual or behavioural change. Keep the examples intact. Wait for my observations before recording a pass.
+To repeat calibration, briefly press the physical **RST** button. The on-screen reset only resets the water.
 
-If your assistant does not discover the instructions automatically, attach both files to the conversation. Never share passwords, keys, personal details or voice recordings.
+## If something goes wrong
 
-## Project records
+- **Project Tasks is missing.** Verify the extension finished installing and the open folder contains platformio.ini. Try **Terminal → Run Task…** and select the PlatformIO upload task for e03_fluid. The PlatformIO toolbar upload arrow also works with e03_fluid selected.
+- **No port or failed connection.** Close any serial monitor. Try another data cable or USB port. If needed, hold the CoreS3 reset button until the green LED lights, release it, then retry Upload. Briefly press reset after upload if the board stays in download mode.
+- **Wrong direction.** Briefly press RST and recalibrate. For the second pose, lift the left edge. For the third, lift the top edge. Use the screen text to identify the edges.
+- **Calibration is stuck or the water stays still.** Choose one test below in Project Tasks and select Upload. Each test replaces the current program. Upload **e03_fluid** again to return to the simulation.
 
-[Current brief](PROJECT.md) · [Design](docs/design.md) · [Hardware](docs/hardware.md) · [Experiments and acceptance](docs/tests.md) · [Decisions and next steps](docs/progress.md) · [Technical references](reference/README.md)
+| Optional test | What to check |
+| --- | --- |
+| e00_board | Two distinct taps should increase the counter by two. |
+| e01_imu | Look for LIVE. Slowly tip the device and check whether X or Y changes. |
+| e02_wave | Leave the board flat. The water and dot should move side to side automatically. |
 
-The shared teaching instructions live in [AGENTS.md](AGENTS.md). Students edit their project and records. The downloadable template contains no completed student results.
+## First experiment
+
+After one successful run, change only **retention** in [include/Settings.h](include/Settings.h) from **0.985f** to **0.95f**. Save, upload e03_fluid again and recalibrate. Repeat the same tilt and return to level. Does the water settle sooner? Restore 0.985f to return to the original response.
+
+Use the [experiment worksheet](PROJECT.md) to compare the two settings and the [verification checklist](CHECKS.md) to test your device. For an optional AI-assisted session, see [AGENTS.md](AGENTS.md). For implementation notes and desktop tests, see [tests/README.md](tests/README.md).
+
+[CoreS3 hardware and download mode](https://docs.m5stack.com/en/core/CoreS3) · [PlatformIO for VS Code](https://docs.platformio.org/en/latest/integration/ide/vscode.html) · [CoreS3 board definition](https://docs.platformio.org/en/latest/boards/espressif32/m5stack-cores3.html)
