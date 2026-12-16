@@ -1,0 +1,11 @@
+.pio/
+.vscode/*
+!.vscode/extensions.json
+.env
+include/secrets.h
+*.bin
+*.elf
+*.wav
+*.raw
+__pycache__/
+.DS_Store
